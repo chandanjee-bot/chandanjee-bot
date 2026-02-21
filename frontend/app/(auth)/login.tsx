@@ -105,6 +105,14 @@ export default function LoginScreen() {
           <View style={styles.form}>
             <Text style={styles.label}>Enter OTP</Text>
             <Text style={styles.hint}>Sent to +91 {phone}</Text>
+            
+            {generatedOTP && (
+              <View style={styles.otpDisplay}>
+                <Text style={styles.otpLabel}>Your OTP:</Text>
+                <Text style={styles.otpValue}>{generatedOTP}</Text>
+              </View>
+            )}
+            
             <TextInput
               style={styles.input}
               placeholder="6-digit OTP"
@@ -131,6 +139,7 @@ export default function LoginScreen() {
               onPress={() => {
                 setStep('phone');
                 setOTP('');
+                setGeneratedOTP('');
               }}
             >
               <Text style={styles.changeButtonText}>Change Phone Number</Text>
