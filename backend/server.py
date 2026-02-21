@@ -149,10 +149,18 @@ async def send_otp(request: OTPRequest):
     otp = generate_otp()
     otp_storage[request.phone] = otp
     
+    # Check if user exists
+    user = await db.users.find_one({"phone": request.phone})
+    is_new_user = user is None
+    
     # In production, send SMS here
     logging.info(f"OTP for {request.phone}: {otp}")
     
-    return {"message": "OTP sent successfully", "otp": otp}  # Remove otp in production
+    return {
+        "message": "OTP sent successfully",
+        "otp": otp,  # Remove otp in production
+        "is_new_user": is_new_user
+    }
 
 @api_router.post("/auth/verify-otp")
 async def verify_otp(request: OTPVerify):
