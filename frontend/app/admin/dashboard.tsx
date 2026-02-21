@@ -26,6 +26,7 @@ export default function AdminDashboard() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState<any>(null);
+  const [adminName, setAdminName] = useState('Admin');
 
   // Form states for products
   const [formData, setFormData] = useState({
@@ -47,7 +48,15 @@ export default function AdminDashboard() {
   useEffect(() => {
     checkAuth();
     loadData();
+    loadAdminName();
   }, [activeTab]);
+
+  const loadAdminName = async () => {
+    const name = await AsyncStorage.getItem('admin_name');
+    if (name) {
+      setAdminName(name);
+    }
+  };
 
   const checkAuth = async () => {
     const isLoggedIn = await AsyncStorage.getItem('admin_logged_in');
@@ -364,7 +373,7 @@ export default function AdminDashboard() {
       <View style={styles.topBar}>
         <View>
           <Text style={styles.title}>Admin Dashboard</Text>
-          <Text style={styles.subtitle}>Sasta Bazar Management</Text>
+          <Text style={styles.subtitle}>Welcome, {adminName}</Text>
         </View>
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
           <Ionicons name="log-out-outline" size={20} color="#d32f2f" />
