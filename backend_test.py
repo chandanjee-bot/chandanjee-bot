@@ -56,19 +56,21 @@ def make_request(method, url, data=None, params=None):
     try:
         headers = {'Content-Type': 'application/json'}
         if method.upper() == 'GET':
-            response = requests.get(url, params=params, headers=headers, timeout=30)
+            response = requests.get(url, params=params, headers=headers, timeout=45)
         elif method.upper() == 'POST':
-            response = requests.post(url, json=data, headers=headers, timeout=30)
+            response = requests.post(url, json=data, headers=headers, timeout=45)
         elif method.upper() == 'PUT':
-            response = requests.put(url, json=data, headers=headers, timeout=30)
+            response = requests.put(url, json=data, headers=headers, timeout=45)
         else:
             return None, f"Unsupported method: {method}"
         
         return response, None
-    except requests.exceptions.ConnectionError:
-        return None, "Connection failed - server may be down"
-    except requests.exceptions.Timeout:
-        return None, "Request timed out"
+    except requests.exceptions.ConnectionError as e:
+        return None, f"Connection failed: {str(e)}"
+    except requests.exceptions.Timeout as e:
+        return None, f"Request timed out: {str(e)}"
+    except requests.exceptions.HTTPError as e:
+        return None, f"HTTP error: {str(e)}"
     except Exception as e:
         return None, f"Request failed: {str(e)}"
 
