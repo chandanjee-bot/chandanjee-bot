@@ -70,11 +70,20 @@ export default function LoginScreen() {
 
     setLoading(true);
     try {
+      console.log('Verifying OTP for phone:', phone);
       const response = await verifyOTP(phone, otp);
+      console.log('Verification successful:', response);
+      
       await setUser(response.user);
-      router.replace('/(tabs)/home');
+      console.log('User set, navigating to home...');
+      
+      setTimeout(() => {
+        router.replace('/(tabs)/home');
+      }, 100);
     } catch (error: any) {
-      Alert.alert('Error', error.response?.data?.detail || 'Invalid OTP');
+      console.error('OTP Verification Error:', error);
+      const errorMsg = error.response?.data?.detail || error.message || 'Invalid OTP';
+      Alert.alert('Error', errorMsg);
     } finally {
       setLoading(false);
     }
@@ -93,13 +102,21 @@ export default function LoginScreen() {
 
     setLoading(true);
     try {
-      // Verify OTP and create account with name
+      console.log('Registering new user:', { phone, name, email });
       const response = await verifyOTP(phone, otp, name, email);
+      console.log('Registration successful:', response);
+      
       await setUser(response.user);
       Alert.alert('Success', 'Account created successfully!');
-      router.replace('/(tabs)/home');
+      console.log('User set, navigating to home...');
+      
+      setTimeout(() => {
+        router.replace('/(tabs)/home');
+      }, 100);
     } catch (error: any) {
-      Alert.alert('Error', error.response?.data?.detail || 'Registration failed');
+      console.error('Registration Error:', error);
+      const errorMsg = error.response?.data?.detail || error.message || 'Registration failed';
+      Alert.alert('Error', errorMsg);
     } finally {
       setLoading(false);
     }
