@@ -25,13 +25,31 @@ export default function AdminLoginScreen() {
       return;
     }
 
-    // Admin credentials
-    if (username === 'Chandan Kumar' && password === 'Chandan@123') {
-      await AsyncStorage.setItem('admin_logged_in', 'true');
-      await AsyncStorage.setItem('admin_name', username);
-      router.replace('/admin/dashboard');
-    } else {
-      Alert.alert('Error', 'Invalid credentials. Please check your username and password.');
+    setLoading(true);
+    
+    try {
+      console.log('Login attempt:', { username, password });
+      
+      // Admin credentials
+      if (username === 'Chandan Kumar' && password === 'Chandan@123') {
+        console.log('Credentials valid, setting storage...');
+        await AsyncStorage.setItem('admin_logged_in', 'true');
+        await AsyncStorage.setItem('admin_name', username);
+        console.log('Storage set, navigating...');
+        
+        // Small delay to ensure storage is set
+        setTimeout(() => {
+          router.push('/admin/dashboard');
+        }, 100);
+      } else {
+        console.log('Invalid credentials');
+        Alert.alert('Error', 'Invalid credentials. Please check your username and password.');
+      }
+    } catch (error) {
+      console.error('Login error:', error);
+      Alert.alert('Error', 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
     }
   };
 
