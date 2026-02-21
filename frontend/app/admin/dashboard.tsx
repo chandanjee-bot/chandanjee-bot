@@ -77,8 +77,25 @@ export default function AdminDashboard() {
   };
 
   const handleLogout = async () => {
-    await AsyncStorage.removeItem('admin_logged_in');
-    router.replace('/admin/login');
+    Alert.alert(
+      'Logout',
+      'Are you sure you want to logout?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Logout',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await AsyncStorage.removeItem('admin_logged_in');
+              router.push('/admin/login');
+            } catch (error) {
+              console.error('Logout error:', error);
+            }
+          },
+        },
+      ]
+    );
   };
 
   const handleAddProduct = async () => {
