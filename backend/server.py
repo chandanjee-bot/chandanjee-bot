@@ -180,15 +180,30 @@ async def verify_otp(request: OTPVerify):
     user = await db.users.find_one({"phone": request.phone})
     
     if not user:
-        # Create new user
+        # Create new user with provided details
         new_user = {
             "phone": request.phone,
-            "name": None,
-            "email": None,
+            "name": request.name if request.name else None,
+            "email": request.email if request.email else None,
             "created_at": datetime.utcnow()
         }
         result = await db.users.insert_one(new_user)
         user = await db.users.find_one({"_id": result.inserted_id})
+    else:
+        # Update existing user if name/email provided
+        if request.name or request.email:
+            update_data = {}
+            if request.name:
+                update_data['name'] = request.name
+            if request.email:
+                update_data['email'] = request.email
+            
+            if update_data:
+                await db.users.update_one(
+                    {"_id": user["_id"]},
+                    {"$set": update_data}
+                )
+                user = await db.users.find_one({"_id": user["_id"]})
     
     return {"message": "Login successful", "user": serialize_doc(user)}
 
