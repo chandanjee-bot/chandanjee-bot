@@ -22,6 +22,7 @@ export default function LoginScreen() {
   const [otp, setOTP] = useState('');
   const [step, setStep] = useState<'phone' | 'otp'>('phone');
   const [loading, setLoading] = useState(false);
+  const [generatedOTP, setGeneratedOTP] = useState('');
 
   const handleSendOTP = async () => {
     if (phone.length !== 10) {
@@ -32,10 +33,12 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       const response = await sendOTP(phone);
+      setGeneratedOTP(response.otp);
       Alert.alert('OTP Sent', `Your OTP is: ${response.otp}`);
       setStep('otp');
     } catch (error: any) {
       Alert.alert('Error', error.response?.data?.detail || 'Failed to send OTP');
+      console.error('OTP Send Error:', error);
     } finally {
       setLoading(false);
     }
