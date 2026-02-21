@@ -35,22 +35,28 @@ export default function LoginScreen() {
 
     setLoading(true);
     try {
+      console.log('Sending OTP to:', phone);
       const response = await sendOTP(phone);
+      console.log('OTP Response:', response);
+      
       setGeneratedOTP(response.otp);
       setIsNewUser(response.is_new_user || false);
       
       if (response.is_new_user) {
         // New user - show registration form
+        console.log('New user detected, showing registration');
         Alert.alert('Welcome!', 'Please complete your registration');
         setStep('register');
       } else {
         // Existing user - show OTP verification
+        console.log('Existing user, showing OTP screen');
         Alert.alert('OTP Sent', `Your OTP is: ${response.otp}`);
         setStep('otp');
       }
     } catch (error: any) {
-      Alert.alert('Error', error.response?.data?.detail || 'Failed to send OTP');
       console.error('OTP Send Error:', error);
+      const errorMsg = error.response?.data?.detail || error.message || 'Failed to send OTP';
+      Alert.alert('Error', errorMsg);
     } finally {
       setLoading(false);
     }
