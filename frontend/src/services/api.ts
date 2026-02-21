@@ -16,8 +16,12 @@ export const sendOTP = async (phone: string) => {
   return response.data;
 };
 
-export const verifyOTP = async (phone: string, otp: string) => {
-  const response = await api.post('/auth/verify-otp', { phone, otp });
+export const verifyOTP = async (phone: string, otp: string, name?: string, email?: string) => {
+  const payload: any = { phone, otp };
+  if (name) payload.name = name;
+  if (email) payload.email = email;
+  
+  const response = await api.post('/auth/verify-otp', payload);
   return response.data;
 };
 
