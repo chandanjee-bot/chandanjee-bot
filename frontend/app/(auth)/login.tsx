@@ -20,9 +20,12 @@ export default function LoginScreen() {
   const setUser = useAuthStore(state => state.setUser);
   const [phone, setPhone] = useState('');
   const [otp, setOTP] = useState('');
-  const [step, setStep] = useState<'phone' | 'otp'>('phone');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [step, setStep] = useState<'phone' | 'register' | 'otp'>('phone');
   const [loading, setLoading] = useState(false);
   const [generatedOTP, setGeneratedOTP] = useState('');
+  const [isNewUser, setIsNewUser] = useState(false);
 
   const handleSendOTP = async () => {
     if (phone.length !== 10) {
@@ -34,8 +37,17 @@ export default function LoginScreen() {
     try {
       const response = await sendOTP(phone);
       setGeneratedOTP(response.otp);
-      Alert.alert('OTP Sent', `Your OTP is: ${response.otp}`);
-      setStep('otp');
+      setIsNewUser(response.is_new_user || false);
+      
+      if (response.is_new_user) {
+        // New user - show registration form
+        Alert.alert('Welcome!', 'Please complete your registration');
+        setStep('register');
+      } else {
+        // Existing user - show OTP verification
+        Alert.alert('OTP Sent', `Your OTP is: ${response.otp}`);
+        setStep('otp');
+      }
     } catch (error: any) {
       Alert.alert('Error', error.response?.data?.detail || 'Failed to send OTP');
       console.error('OTP Send Error:', error);
