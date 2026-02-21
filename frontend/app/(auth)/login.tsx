@@ -134,8 +134,70 @@ export default function LoginScreen() {
               {loading ? (
                 <ActivityIndicator color="#fff" />
               ) : (
-                <Text style={styles.buttonText}>Send OTP</Text>
+                <Text style={styles.buttonText}>Continue</Text>
               )}
+            </TouchableOpacity>
+          </View>
+        ) : step === 'register' ? (
+          <View style={styles.form}>
+            <Text style={styles.label}>Create Your Account</Text>
+            <Text style={styles.hint}>Complete your registration for +91 {phone}</Text>
+            
+            {generatedOTP && (
+              <View style={styles.otpDisplay}>
+                <Text style={styles.otpLabel}>Your OTP:</Text>
+                <Text style={styles.otpValue}>{generatedOTP}</Text>
+              </View>
+            )}
+
+            <TextInput
+              style={styles.input}
+              placeholder="Enter OTP"
+              value={otp}
+              onChangeText={setOTP}
+              keyboardType="number-pad"
+              maxLength={6}
+            />
+
+            <TextInput
+              style={styles.input}
+              placeholder="Your Full Name *"
+              value={name}
+              onChangeText={setName}
+            />
+
+            <TextInput
+              style={styles.input}
+              placeholder="Email (Optional)"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
+
+            <TouchableOpacity
+              style={[styles.button, loading && styles.buttonDisabled]}
+              onPress={handleRegister}
+              disabled={loading}
+            >
+              {loading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.buttonText}>Create Account</Text>
+              )}
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.changeButton}
+              onPress={() => {
+                setStep('phone');
+                setOTP('');
+                setName('');
+                setEmail('');
+                setGeneratedOTP('');
+              }}
+            >
+              <Text style={styles.changeButtonText}>Change Phone Number</Text>
             </TouchableOpacity>
           </View>
         ) : (
