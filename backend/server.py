@@ -111,6 +111,8 @@ class OTPRequest(BaseModel):
 class OTPVerify(BaseModel):
     phone: str
     otp: str
+    name: Optional[str] = None
+    email: Optional[str] = None
 
 class DeliveryBoy(BaseModel):
     id: Optional[str] = None
