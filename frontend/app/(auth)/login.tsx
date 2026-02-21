@@ -74,6 +74,31 @@ export default function LoginScreen() {
     }
   };
 
+  const handleRegister = async () => {
+    if (!name.trim()) {
+      Alert.alert('Error', 'Please enter your name');
+      return;
+    }
+
+    if (otp.length !== 6) {
+      Alert.alert('Error', 'Please enter the 6-digit OTP');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Verify OTP and create account with name
+      const response = await verifyOTP(phone, otp, name, email);
+      await setUser(response.user);
+      Alert.alert('Success', 'Account created successfully!');
+      router.replace('/(tabs)/home');
+    } catch (error: any) {
+      Alert.alert('Error', error.response?.data?.detail || 'Registration failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <KeyboardAvoidingView
       style={styles.container}
