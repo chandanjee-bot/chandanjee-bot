@@ -565,6 +565,20 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#666',
   },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#ffebee',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  logoutText: {
+    color: '#d32f2f',
+    fontSize: 14,
+    fontWeight: '600',
+  },
   tabs: {
     flexDirection: 'row',
     backgroundColor: '#fff',
