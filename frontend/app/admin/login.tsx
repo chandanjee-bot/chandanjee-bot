@@ -25,12 +25,13 @@ export default function AdminLoginScreen() {
       return;
     }
 
-    // Simple admin credentials (in production, use proper auth)
-    if (username === 'admin' && password === 'admin123') {
+    // Admin credentials
+    if (username === 'Chandan Kumar' && password === 'Chandan@123') {
       await AsyncStorage.setItem('admin_logged_in', 'true');
+      await AsyncStorage.setItem('admin_name', username);
       router.replace('/admin/dashboard');
     } else {
-      Alert.alert('Error', 'Invalid credentials');
+      Alert.alert('Error', 'Invalid credentials. Please check your username and password.');
     }
   };
 
@@ -73,9 +74,8 @@ export default function AdminLoginScreen() {
           </TouchableOpacity>
 
           <View style={styles.credentialsBox}>
-            <Text style={styles.credentialsTitle}>Demo Credentials:</Text>
-            <Text style={styles.credentialsText}>Username: admin</Text>
-            <Text style={styles.credentialsText}>Password: admin123</Text>
+            <Text style={styles.credentialsTitle}>Admin Access</Text>
+            <Text style={styles.credentialsText}>Contact administrator for login credentials</Text>
           </View>
         </View>
       </View>
