@@ -92,8 +92,10 @@ export default function AdminLoginScreen() {
           </TouchableOpacity>
 
           <View style={styles.credentialsBox}>
-            <Text style={styles.credentialsTitle}>Admin Access</Text>
-            <Text style={styles.credentialsText}>Contact administrator for login credentials</Text>
+            <Text style={styles.credentialsTitle}>Admin Credentials:</Text>
+            <Text style={styles.credentialsText}>Username: Chandan Kumar</Text>
+            <Text style={styles.credentialsText}>Password: Chandan@123</Text>
+            <Text style={styles.credentialsNote}>(Copy exactly as shown)</Text>
           </View>
         </View>
       </View>
