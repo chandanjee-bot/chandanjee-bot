@@ -175,4 +175,10 @@ const styles = StyleSheet.create({
     color: '#666',
     marginBottom: 4,
   },
+  credentialsNote: {
+    fontSize: 12,
+    color: '#999',
+    fontStyle: 'italic',
+    marginTop: 8,
+  },
 });
